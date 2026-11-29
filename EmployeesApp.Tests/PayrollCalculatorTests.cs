@@ -91,5 +91,19 @@ namespace EmployeesApp.Tests
             decimal bonus = PayrollCalculator.CalculateBonus(salary, years);
             Assert.AreEqual(expectedBonus, bonus);
         }
+
+        [DataTestMethod]
+        [DataRow(10, 30)] // 10 лет - 30%
+        [DataRow(6, 15)]  // 6 лет - 15%
+        [DataRow(5, 15)]  // 5 лет (ГРАНИЧНОЕ ЗНАЧЕНИЕ) - ожидаем 15%. Тест упадет из-за дефекта!
+        [DataRow(4, 0)]   // 4 года - 0%
+        public void GetSeniorityBonusPercent_VariousYears_ReturnsExpected(int years, int expected)
+        {
+            // Act
+            int actual = PayrollCalculator.GetSeniorityBonusPercent(years);
+
+            // Assert
+            Assert.AreEqual(expected, actual);
+        }
     }
 }

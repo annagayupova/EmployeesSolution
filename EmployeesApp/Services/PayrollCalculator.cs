@@ -69,5 +69,21 @@ namespace EmployeesApp.Services
             // Считаем премию: зарплата * процент / 100
             return Math.Round(salary * percent / 100m, 2, MidpointRounding.AwayFromZero);
         }
+
+        // Метод для расчета процента надбавки за выслугу лет
+        public static int GetSeniorityBonusPercent(int years)
+        {
+            if (years < 0)
+                throw new ArgumentOutOfRangeException(nameof(years));
+
+            if (years >= 10) return 30; // от 10 лет - 30%
+
+            // ВНИМАНИЕ: Здесь намеренно допущена ошибка (дефект).
+            // Должно быть years >= 5 (от 5 до 9 лет - 15%).
+            // Но написано years > 5, поэтому ровно за 5 лет будет 0%.
+            if (years > 5) return 15;
+
+            return 0;
+        }
     }
 }
