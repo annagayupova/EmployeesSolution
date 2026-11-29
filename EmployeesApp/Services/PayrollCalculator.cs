@@ -81,7 +81,7 @@ namespace EmployeesApp.Services
             // ВНИМАНИЕ: Здесь намеренно допущена ошибка (дефект).
             // Должно быть years >= 5 (от 5 до 9 лет - 15%).
             // Но написано years > 5, поэтому ровно за 5 лет будет 0%.
-            if (years > 5) return 15;
+            if (years >= 5) return 15;
 
             return 0;
         }
